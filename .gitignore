@@ -1,0 +1,50 @@
+# Build artifacts
+build/
+cmake-build-*/
+out/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Profiling, coverage & fuzzing
+*.profraw
+*.profdata
+perf.data
+perf.data.*
+crash-*
+leak-*
+oom-*
+timeout-*
+
+# Runtime data (WAL, snapshots, logs)
+data/
+wal/
+snapshots/
+logs/
+*.wal
+*.seg
+*.snap
+
+# Node / UI
+ui/node_modules/
+ui/dist/
+ui/.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+compile_commands.json
