@@ -60,6 +60,10 @@ endif()
 add_library(microexchange_core STATIC
     src/core/version.cpp
     src/core/order_book.cpp
+    src/wal/crc32c.cpp
+    src/wal/wal.cpp
+    src/ledger/ledger.cpp
+    src/engine/exchange_engine.cpp
 )
 target_include_directories(microexchange_core
     PUBLIC
@@ -79,6 +83,14 @@ target_link_libraries(microexchange_node
         microexchange_core
 )
 
+add_executable(microexchange_replay
+    tools/replay/main.cpp
+)
+target_link_libraries(microexchange_replay
+    PRIVATE
+        microexchange_core
+)
+
 if(MICROEXCHANGE_BUILD_TESTS)
     enable_testing()
     find_package(GTest REQUIRED)
@@ -87,6 +99,9 @@ if(MICROEXCHANGE_BUILD_TESTS)
         tests/unit/test_types.cpp
         tests/unit/test_flat_order_map.cpp
         tests/unit/test_order_book.cpp
+        tests/unit/test_wal.cpp
+        tests/unit/test_ledger.cpp
+        tests/unit/test_replay.cpp
         tests/differential/test_differential_matching.cpp
     )
     target_include_directories(microexchange_unit_tests

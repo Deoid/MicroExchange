@@ -189,6 +189,10 @@ void OrderBook::match_buy(const OrderCommand& cmd, Qty& remaining, MatchEventBuf
         if (cmd.order_type == OrderType::Limit && best.price_ticks > cmd.price_ticks) {
             break;
         }
+        if (cmd.order_type == OrderType::Market && cmd.price_ticks > 0 &&
+            best.price_ticks > cmd.price_ticks) {
+            break;
+        }
 
         PriceLevel& level = level_pool_.get(best.level_idx);
         while (remaining > 0 && level.head_idx != kNullIndex) {
@@ -234,6 +238,10 @@ void OrderBook::match_sell(const OrderCommand& cmd, Qty& remaining, MatchEventBu
     while (remaining > 0 && !bids_.empty()) {
         const LevelEntry best = bids_.back();
         if (cmd.order_type == OrderType::Limit && best.price_ticks < cmd.price_ticks) {
+            break;
+        }
+        if (cmd.order_type == OrderType::Market && cmd.price_ticks > 0 &&
+            best.price_ticks < cmd.price_ticks) {
             break;
         }
 

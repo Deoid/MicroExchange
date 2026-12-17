@@ -22,10 +22,10 @@ oom-*
 timeout-*
 
 # Runtime data (WAL, snapshots, logs)
-data/
-wal/
-snapshots/
-logs/
+/data/
+/wal/
+/snapshots/
+/logs/
 *.wal
 *.seg
 *.snap
