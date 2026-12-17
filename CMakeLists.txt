@@ -65,6 +65,7 @@ add_library(microexchange_core STATIC
     src/ledger/ledger.cpp
     src/engine/exchange_engine.cpp
     src/sim/bots.cpp
+    src/gateway/json_lite.cpp
 )
 target_include_directories(microexchange_core
     PUBLIC
@@ -79,12 +80,33 @@ target_link_libraries(microexchange_core
 find_package(Threads REQUIRED)
 target_link_libraries(microexchange_core PUBLIC Threads::Threads)
 
+find_path(MICROEXCHANGE_BOOST_INCLUDE_DIR NAMES boost/beast/core.hpp)
+if(MICROEXCHANGE_BOOST_INCLUDE_DIR)
+    message(STATUS "Found Boost headers at ${MICROEXCHANGE_BOOST_INCLUDE_DIR}; enabling Boost.Asio/Beast gateway")
+    set(Boost_FOUND TRUE)
+    add_library(microexchange_gateway STATIC
+        src/gateway/gateway_server.cpp
+    )
+    target_include_directories(microexchange_gateway
+        PUBLIC
+            ${MICROEXCHANGE_BOOST_INCLUDE_DIR}
+    )
+    target_link_libraries(microexchange_gateway
+        PUBLIC
+            microexchange_core
+    )
+    target_compile_definitions(microexchange_gateway PUBLIC MICROEXCHANGE_HAS_BOOST=1)
+else()
+    set(Boost_FOUND FALSE)
+endif()
+
 add_executable(microexchange_node
     src/app/main.cpp
 )
 target_link_libraries(microexchange_node
     PRIVATE
         microexchange_core
+        $<$<BOOL:${Boost_FOUND}>:microexchange_gateway>
 )
 
 add_executable(microexchange_replay
@@ -148,6 +170,7 @@ if(MICROEXCHANGE_BUILD_TESTS)
         tests/unit/test_ledger.cpp
         tests/unit/test_replay.cpp
         tests/unit/test_bots.cpp
+        tests/unit/test_json_lite.cpp
         tests/differential/test_differential_matching.cpp
     )
     target_include_directories(microexchange_unit_tests
