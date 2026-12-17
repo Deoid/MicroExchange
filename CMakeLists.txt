@@ -95,6 +95,45 @@ target_link_libraries(microexchange_replay
         microexchange_core
 )
 
+add_executable(microexchange_load_bench
+    tools/load_test/main.cpp
+)
+target_link_libraries(microexchange_load_bench
+    PRIVATE
+        microexchange_core
+)
+
+add_executable(microexchange_kill9_driver
+    tools/kill9_driver/main.cpp
+)
+target_link_libraries(microexchange_kill9_driver
+    PRIVATE
+        microexchange_core
+)
+
+if(MICROEXCHANGE_BUILD_BENCHMARKS)
+    find_package(benchmark QUIET)
+    if(NOT benchmark_FOUND)
+        include(FetchContent)
+        set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+        set(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL "" FORCE)
+        FetchContent_Declare(
+            googlebenchmark
+            GIT_REPOSITORY https://github.com/google/benchmark.git
+            GIT_TAG v1.9.1
+        )
+        FetchContent_MakeAvailable(googlebenchmark)
+    endif()
+    add_executable(microexchange_bench
+        bench/bench_order_book.cpp
+    )
+    target_link_libraries(microexchange_bench
+        PRIVATE
+            microexchange_core
+            benchmark::benchmark
+    )
+endif()
+
 if(MICROEXCHANGE_BUILD_TESTS)
     enable_testing()
     find_package(GTest REQUIRED)
