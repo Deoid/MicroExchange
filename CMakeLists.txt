@@ -64,6 +64,7 @@ add_library(microexchange_core STATIC
     src/wal/wal.cpp
     src/ledger/ledger.cpp
     src/engine/exchange_engine.cpp
+    src/sim/bots.cpp
 )
 target_include_directories(microexchange_core
     PUBLIC
@@ -74,6 +75,9 @@ target_link_libraries(microexchange_core
         microexchange_warnings
         microexchange_sanitizers
 )
+
+find_package(Threads REQUIRED)
+target_link_libraries(microexchange_core PUBLIC Threads::Threads)
 
 add_executable(microexchange_node
     src/app/main.cpp
@@ -99,9 +103,12 @@ if(MICROEXCHANGE_BUILD_TESTS)
         tests/unit/test_types.cpp
         tests/unit/test_flat_order_map.cpp
         tests/unit/test_order_book.cpp
+        tests/unit/test_spsc_ring.cpp
+        tests/unit/test_wire.cpp
         tests/unit/test_wal.cpp
         tests/unit/test_ledger.cpp
         tests/unit/test_replay.cpp
+        tests/unit/test_bots.cpp
         tests/differential/test_differential_matching.cpp
     )
     target_include_directories(microexchange_unit_tests
