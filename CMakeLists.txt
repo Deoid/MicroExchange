@@ -59,6 +59,7 @@ endif()
 
 add_library(microexchange_core STATIC
     src/core/version.cpp
+    src/core/order_book.cpp
 )
 target_include_directories(microexchange_core
     PUBLIC
@@ -84,6 +85,13 @@ if(MICROEXCHANGE_BUILD_TESTS)
 
     add_executable(microexchange_unit_tests
         tests/unit/test_types.cpp
+        tests/unit/test_flat_order_map.cpp
+        tests/unit/test_order_book.cpp
+        tests/differential/test_differential_matching.cpp
+    )
+    target_include_directories(microexchange_unit_tests
+        PRIVATE
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/differential
     )
     target_link_libraries(microexchange_unit_tests
         PRIVATE
