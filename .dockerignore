@@ -1,0 +1,12 @@
+.git/
+build/
+cmake-build-*/
+ui/node_modules/
+ui/dist/
+wal/
+data/
+snapshots/
+logs/
+*.wal
+*.seg
+*.snap

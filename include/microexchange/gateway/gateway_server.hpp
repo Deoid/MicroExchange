@@ -48,6 +48,8 @@ public:
     void stop();
 
 private:
+    friend class WsSession;
+    friend class HttpSession;
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };
